@@ -1,22 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎉 Website Chúc Sinh Nhật Interactive 3D
 
-## Getting Started
+Một website sinh nhật đặc biệt với bánh sinh nhật 3D tương tác và khả năng quản lý ảnh.
 
-First, run the development server:
+## ✨ Tính Năng
+
+- **🎂 Bánh Sinh Nhật 3D** - Bánh sinh nhật 3D tương tác với:
+  - 3 tầng bánh với frosting đỏ
+  - 5 nến sáng với hiệu ứng ánh sáng
+  - Quay tự động và có thể điều khiển bằng chuột
+
+- **📸 Quản Lý Ảnh** - Tải ảnh từ máy của bạn:
+  - Tải nhiều ảnh cùng lúc
+  - Xem trước ảnh được chọn với kích thước lớn
+  - Xóa ảnh riêng lẻ hoặc xóa tất cả
+  - Giao diện thân thiện và đẹp mắt
+
+- **🎊 Hiệu Ứng Confetti** - Hiệu ứng pháo hoa tự động khi trang tải
+
+- **📱 Responsive Design** - Tương thích với tất cả kích thước thiết bị
+
+## 🚀 Cách Bắt Đầu
+
+### Điều kiện tiên quyết
+- Node.js 18 hoặc cao hơn
+- npm hoặc yarn
+
+### Cài đặt và chạy
 
 ```bash
+# Cài đặt dependencies
+npm install
+
+# Chạy development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [http://localhost:3000](http://localhost:3000) để xem website.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📦 Dependencies Chính
+
+- **Next.js 16** - React framework
+- **React Three Fiber** - 3D graphics với Three.js
+- **@react-three/drei** - Tiện ích cho Three Fiber
+- **Three.js** - 3D library
+- **Tailwind CSS** - Styling
+
+## 🎨 Tùy Chỉnh
+
+### Thay đổi màu sắc bánh
+Chỉnh sửa file `app/components/BirthdayCake.tsx`:
+- Thay đổi giá trị màu trong `meshStandardMaterial`
+
+### Thay đổi thời gian confetti
+Chỉnh sửa file `app/components/Confetti.tsx`:
+- Thay đổi giá trị timeout (hiện tại là 5000ms)
+
+### Thay đổi thông điệp
+Chỉnh sửa file `app/page.tsx`:
+- Cập nhật text trong các thẻ `<h1>` và `<p>`
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 

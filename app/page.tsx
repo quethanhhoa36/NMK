@@ -1,65 +1,26 @@
-import Image from "next/image";
+'use client';
+
+import InteractiveBirthdayScene from './components/InteractiveBirthdayScene';
+import Confetti from './components/Confetti';
+import ImageUploader from './components/ImageUploader';
+import { useState } from 'react';
 
 export default function Home() {
+  const [showConfetti, setShowConfetti] = useState(true);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const imgUrl = 'https://scontent.fsgn5-12.fna.fbcdn.net/v/t39.30808-6/625780550_1723686171949564_382768769605367401_n.jpg?stp=cp6_dst-jpg_p526x296_tt6&_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=tYbTtwRf-JQQ7kNvwFNallu&_nc_oc=AdkFH3iHb8bgJflHuL1jSzfraPvRzVZQ_F618GI9FxHl0CHKmU4vjWb1KEMgB9iC1U7p2v267zfDw2z8gXtF_FLX&_nc_zt=23&_nc_ht=scontent.fsgn5-12.fna&_nc_gid=Udn5D-r2n6SXRHSsD_dd6g&oh=00_Afv6IhQiaHWZ4BNUQa0P-7JgQ2ZRzWfuW_IPiqNoMOgmhA&oe=698B52B5'
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-gradient-to-b from-purple-300 via-pink-200 to-blue-300">
+      {showConfetti && <Confetti />}
+
+      <div className="flex flex-col lg:flex-row gap-6 h-screen lg:h-auto lg:min-h-screen">
+        {/* 3D Interactive Scene - Left Side */}
+        <div className="w-full h-1/2 lg:h-screen">
+          <InteractiveBirthdayScene imageUrl={imgUrl || undefined} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        {/* Control Panel - Right Side */}
+      </div>
     </div>
   );
 }
